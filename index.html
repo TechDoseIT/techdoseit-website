@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>TechDoseIT | Florida IT Support & Microsoft 365 Solutions</title>
+
+<meta name="description" content="TechDoseIT provides personal IT support for Florida homes and small businesses. Computer troubleshooting, Wi-Fi, Microsoft 365, security and technology solutions.">
+<meta name="keywords" content="Florida IT support, small business IT, Microsoft 365 support, computer troubleshooting, home IT support, TechDoseIT">
+<meta name="author" content="Antoine Allen - TechDoseIT">
+<meta name="theme-color" content="#061b33">
+
+<link rel="canonical" href="https://techdoseit.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="TechDoseIT | Your Daily Dose of IT Clarity">
+<meta property="og:description" content="Technology should work for you. Not against you. Personal IT solutions for Florida homes and small businesses.">
+<meta property="og:url" content="https://techdoseit.com/">
+
+<style>
+:root {
+  --navy: #061b33;
+  --navy2: #0a2949;
+  --navy3: #10385d;
+  --orange: #ff790d;
+  --orange2: #ff9c40;
+  --white: #f7f9fc;
+  --muted: #b7c7d9;
+  --border: rgba(255,255,255,.12);
+  --max: 1160px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(var(--max), 90%);
+  margin: auto;
+}
+
+.orange { color: var(--orange); }
+
+/* BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(0,116,190,.19), transparent 40%),
+    radial-gradient(ellipse at 90% 65%, rgba(255,121,13,.10), transparent 40%),
+    linear-gradient(140deg,#03152a,#082746 55%,#03172d);
+}
+
+.circuit-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .14;
+  background-image:
+    linear-gradient(rgba(65,151,205,.25) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(65,151,205,.25) 1px,transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom,black,transparent 85%);
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(3,20,39,.96);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-mark {
+  width: 47px;
+  height: 53px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 1.85rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1.7px;
+  line-height: 1.1;
+}
+
+.brand-name span { color: var(--orange); }
+
+.brand-tag {
+  display: block;
+  color: var(--muted);
+  font-size: .53rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin-top: 4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #dce6f1;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-button {
+  background: var(--orange);
+  color: #071a2d !important;
+  padding: 11px 18px;
+  border-radius: 5px;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 8px 12px;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 23px;
+  border-radius: 5px;
+  font-weight: 800;
+  transition: .25s ease;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #101c29;
+  box-shadow: 0 8px 24px rgba(255,121,13,.18);
+}
+
+.btn-primary:hover {
+  background: var(--orange2);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0;
+}
+
+.hero-content {
+  max-width: 780px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--orange);
+  border: 1px solid rgba(255,121,13,.4);
+  background: rgba(255,121,13,.08);
+  padding: 7px 13px;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  font-size: .75rem;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(3.2rem,7vw,5.7rem);
+  line-height: .99;
+  letter-spacing: -4px;
+  font-weight: 900;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--orange);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-note {
+  margin-top: 40px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: .9rem;
+}
+
+.status-dot {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 12px var(--orange);
+}
+
+.hero-orbit {
+  position: absolute;
+  right: -90px;
+  top: 12%;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(255,121,13,.22);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 38px rgba(255,121,13,.025),
+    0 0 0 85px rgba(255,121,13,.02);
+  animation: rotate 55s linear infinite;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  background: var(--orange);
+  opacity: .7;
+}
+
+.hero-orbit::before {
+  width: 170px;
+  height: 2px;
+  top: 90px;
+  left: -75px;
+}
+
+.hero-orbit::after {
+  width: 2px;
+  height: 180px;
+  top: 100px;
+  left: 65px;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* BRAND STRIP */
+
+.brand-strip {
+  background: var(--orange);
+  color: #101c29;
+  padding: 18px 10px;
+  text-align: center;
+  font-weight: 900;
+  font-size: .83rem;
+  letter-spacing: 2px;
+}
+
+/* GENERAL SECTIONS */
+
+section { padding: 95px 0; }
+
+.section-heading {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.section-label {
+  color: var(--orange);
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2.1rem,4vw,3.2rem);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* SERVICES */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 24px;
+}
+
+.service-card {
+  background: linear-gradient(145deg,#0c2e50,#071e36);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 35px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--orange);
+  box-shadow: 0 20px 45px rgba(0,0,0,.2);
+}
+
+.service-icon {
+  font-size: 2.6rem;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.service-card p {
+  color: var(--muted);
+  margin-bottom: 23px;
+}
+
+.service-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.service-list li {
+  display: flex;
+  gap: 11px;
+  color: #e2eaf3;
+}
+
+.service-list li::before {
+  content: "✓";
+  color: var(--orange);
+  font-weight: 900;
+}
+
+/* MICROSOFT 365 */
+
+.microsoft-section {
+  background: rgba(2,15,29,.55);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.microsoft-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.microsoft-visual {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid rgba(255,121,13,.3);
+  border-radius: 10px;
+  background: radial-gradient(circle,rgba(255,121,13,.14),transparent 65%),#071e36;
+}
+
+.microsoft-symbol {
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--orange);
+  text-shadow: 0 0 35px rgba(255,121,13,.3);
+}
+
+.microsoft-content h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.microsoft-content p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.feature-list {
+  list-style: none;
+  display: grid;
+  gap: 13px;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 12px;
+}
+
+.feature-list li::before {
+  content: "✓";
+  color: var(--orange);
+  font-weight: 900;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-visual {
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle,rgba(255,121,13,.13),transparent 65%),
+    #071e36;
+  border: 1px solid rgba(255,121,13,.3);
+  border-radius: 9px;
+}
+
+.about-shield {
+  width: 190px;
+  height: 220px;
+}
+
+.about-content h2 {
+  font-size: clamp(2.1rem,4vw,3.1rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.founder {
+  border-left: 3px solid var(--orange);
+  padding-left: 17px;
+  margin: 25px 0;
+}
+
+.founder strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.founder span {
+  color: var(--orange);
+  font-size: .9rem;
+}
+
+/* WHY US */
+
+.why-section {
+  background: rgba(2,15,29,.5);
+  border-top: 1px solid var(--border);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.why-card {
+  background: rgba(10,40,68,.65);
+  border: 1px solid var(--border);
+  padding: 29px;
+  border-radius: 8px;
+}
+
+.why-icon {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.why-card h3 {
+  margin-bottom: 9px;
+}
+
+.why-card p {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* SERVICE AREA */
+
+.area-box {
+  background: linear-gradient(135deg,#0b2d4d,#071e36);
+  border: 1px solid rgba(255,121,13,.3);
+  border-radius: 10px;
+  padding: 48px;
+  text-align: center;
+}
+
+.area-box h2 {
+  font-size: clamp(2rem,4vw,3rem);
+  margin-bottom: 15px;
+}
+
+.area-box p {
+  color: var(--muted);
+  max-width: 720px;
+  margin: 0 auto 22px;
+}
+
+.area-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.area-tag {
+  border: 1px solid rgba(255,121,13,.4);
+  background: rgba(255,121,13,.08);
+  color: var(--orange2);
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+/* CONTACT */
+
+.contact {
+  background: radial-gradient(ellipse at center,rgba(255,121,13,.11),transparent 70%);
+}
+
+.contact-box {
+  background: linear-gradient(145deg,#0a2948,#061a30);
+  border: 1px solid rgba(255,121,13,.4);
+  border-radius: 10px;
+  padding: 55px 30px;
+  text-align: center;
+}
+
+.contact-box h2 {
+  font-size: clamp(2.2rem,5vw,3.6rem);
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+.phone {
+  display: block;
+  font-size: clamp(1.8rem,4vw,2.5rem);
+  font-weight: 900;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.email-note {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #031326;
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  color: #91a8bf;
+  font-size: .85rem;
+}
+
+.footer-tagline {
+  color: var(--orange);
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    background: #041b34;
+    padding: 25px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 17px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a { display: block; padding: 7px 0; }
+
+  .hero { min-height: 550px; }
+
+  .hero-orbit {
+    right: -330px;
+    opacity: .4;
+  }
+
+  .service-grid,
+  .microsoft-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid { grid-template-columns: 1fr; }
+
+  .microsoft-grid,
+  .about-grid { gap: 35px; }
+
+  section { padding: 70px 0; }
+}
+
+@media(max-width:480px) {
+  .brand-name { font-size: 1.55rem; }
+
+  .hero h1 {
+    font-size: 3.15rem;
+    letter-spacing: -2px;
+  }
+
+  .hero-buttons,
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-card { padding: 25px; }
+
+  .area-box { padding: 30px 20px; }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .brand-strip {
+    font-size: .7rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="circuit-background"></div>
+
+<!-- HEADER -->
+
+<header>
+<div class="container navbar">
+
+<a href="#home" class="brand" aria-label="TechDoseIT home">
+
+<svg class="brand-mark" viewBox="0 0 100 115
+```
